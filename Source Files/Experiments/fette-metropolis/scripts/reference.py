@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Extract reference crops of the 1928 specimen scan for glyph-drawing QA.
 
-Source: content/post/fette-metropolis/back.jxl (5652x7485). Crops are defined
-proportionally so they survive rescan. Output: build/reference/*.png
+Source: back.jxl (5652x7485, copy of content/post/fette-metropolis/back.jxl). Crops
+are defined proportionally so they survive rescan. Output: build/reference/*.png
 """
 import os
 import re
@@ -10,8 +10,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
-SCAN = os.path.join(REPO, "content", "post", "fette-metropolis", "back.jxl")
+SCAN = os.path.normpath(os.path.join(HERE, "..", "back.jxl"))
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "build", "reference"))
 
 # crop regions as fractions of the page: (left, top, right, bottom)

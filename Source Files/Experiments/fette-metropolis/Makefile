@@ -4,7 +4,7 @@ UFO_DIR := $(FONT_NAME).ufo
 BUILD_DIR := build
 TAG ?= $(shell date +%Y%m%d-%H%M%S)
 
-.PHONY: all setup ufo font oblique woff2 proof qa sample reference history clean
+.PHONY: all setup ufo font oblique woff2 proof qa sample reference segment compare history clean
 
 all: ufo font oblique woff2 proof qa reference
 
@@ -42,6 +42,12 @@ qa: $(BUILD_DIR)/$(FONT_NAME).ttf
 
 reference:
 	$(PYTHON) scripts/reference.py
+
+segment:
+	python3 scripts/segment.py $(SEGMENT_ARGS)
+
+compare: $(BUILD_DIR)/$(FONT_NAME).ttf
+	python3 scripts/compare.py $(COMPARE_ARGS)
 
 history: proof qa
 

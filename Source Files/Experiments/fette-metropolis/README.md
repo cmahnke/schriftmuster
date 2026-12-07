@@ -35,6 +35,11 @@ digitisation of every glyph. Good for specimen pages, headlines and display use.
 | `build/proof.png` | Text proof rendered from the compiled TTF (Pillow/FreeType). |
 | `build/qa-grid.png` | Isolated per-glyph QA grid (Pillow/FreeType). |
 | `build/reference/` | Reference crops of the 1928 scan (headline, body text, company lines) used while drawing. |
+| `back.jxl` | Local copy of the 1928 specimen scan (`content/post/fette-metropolis/back.jxl`) so segmentation and reference extraction are self-contained. |
+| `scripts/segment.py` | Segments every Fette Metropolis letter from `back.jxl` into `segments/` using system `python3` (no venv). All image processing (`--deskew`, `--grayscale`, `--binarize`, `--denoise`, `--transparent`, `--detect-denoise`) is optional via CLI arguments. |
+| `segments/` | Segmented full-resolution RGB letter crops from the 1928 specimen, grouped by case-safe glyph name (`upper/<LETTER>/`, `lower/<glyph>/`). |
+| `scripts/compare.py` | Compares compiled `build/FetteMetropolis.ttf` glyphs against `segments/` using system `python3` (no venv), printing ranked metrics and rendering diff overlays into `build/compare/`. |
+| `AGENTS.md` | Guide for LLMs / coding agents explaining how to run `scripts/compare.py`, read diff overlays & metrics, and iteratively refine glyph outlines. |
 | `build/history/` | Timestamped/tagged proof and QA snapshots of every iteration (`make proof qa TAG=…`). |
 | `OFL.txt` | License for the digital outlines. |
 
@@ -72,7 +77,7 @@ make clean    # remove generated UFO and build directory
 ```
 
 Individual steps: `make ufo`, `make font`, `make oblique`, `make woff2`,
-`make proof`, `make qa`, `make reference`.
+`make proof`, `make qa`, `make reference`, `make segment` (pass optional flags via `SEGMENT_ARGS="--deskew --binarize"`), `make compare` (pass flags via `COMPARE_ARGS="--glyphs S,a,g --mode median"`).
 
 ## Provenance & license
 
