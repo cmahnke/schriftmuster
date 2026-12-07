@@ -5,6 +5,7 @@ params:
   itemType: font
 tags:
 - Font
+- Schwabacher
 resources:
 - src: "page083.jpg"
   params:

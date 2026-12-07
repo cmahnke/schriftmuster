@@ -5,6 +5,7 @@ params:
   itemType: font
 tags:
 - Font
+- RusticCapital
 resources:
 - src: "page004.jpg"
   params:

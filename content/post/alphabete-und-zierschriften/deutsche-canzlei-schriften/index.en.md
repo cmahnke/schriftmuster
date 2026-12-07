@@ -5,6 +5,7 @@ params:
   itemType: font
 tags:
 - Font
+- Chancery
 resources:
 - src: "page005.jpg"
   params:

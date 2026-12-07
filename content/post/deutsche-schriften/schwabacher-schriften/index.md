@@ -6,6 +6,7 @@ params:
   displayinlist: false
 tags:
 - Font
+- Schwabacher
 resources:
 - src: "page082.jpg"
   params:

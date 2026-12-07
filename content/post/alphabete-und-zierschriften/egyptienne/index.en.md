@@ -5,6 +5,7 @@ params:
   itemType: font
 tags:
 - Font
+- Egyptienne
 resources:
 - src: "page011.jpg"
   params:

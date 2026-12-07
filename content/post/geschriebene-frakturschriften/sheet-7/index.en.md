@@ -5,6 +5,8 @@ params:
   itemType: font
 tags:
 - Font
+- Fraktur
+- Calligraphy
 resources:
 - src: "page007.jxl"
   name: preview

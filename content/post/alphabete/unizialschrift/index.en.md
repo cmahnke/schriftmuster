@@ -5,6 +5,7 @@ params:
   itemType: font
 tags:
 - Font
+- Uncial
 resources:
 - src: "page002.jpg"
   params:

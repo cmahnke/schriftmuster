@@ -5,6 +5,9 @@ params:
   itemType: font
 tags:
 - Font
+- SansSerif
+- Ornamental
+- Calligraphy
 resources:
 - src: "page007.jpg"
   params:

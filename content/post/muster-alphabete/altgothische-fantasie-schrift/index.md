@@ -5,6 +5,8 @@ params:
   itemType: font
 tags:
 - Font
+- Blackletter
+- Ornamental
 resources:
 - src: "page006.jpg"
   params:

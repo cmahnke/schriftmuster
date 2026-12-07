@@ -5,6 +5,8 @@ params:
   itemType: font
 tags:
 - Font
+- Fraktur
+- Cursive
 resources:
 - src: "page079.jpg"
   params:

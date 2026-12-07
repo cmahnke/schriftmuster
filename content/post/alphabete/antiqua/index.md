@@ -5,6 +5,7 @@ params:
   itemType: font
 tags:
 - Font
+- Antiqua
 resources:
 - src: "page003.jpg"
   params:

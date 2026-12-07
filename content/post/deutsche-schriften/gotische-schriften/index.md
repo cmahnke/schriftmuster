@@ -6,6 +6,8 @@ params:
   displayinlist: false
 tags:
 - Font
+- Blackletter
+- Chancery
 resources:
 - src: "page098.jpg"
   params:
