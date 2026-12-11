@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>SansSerif on Schriftmuster</title>
+		<link>https://schriftmuster.projektemacher.org/tags/sansserif/</link>
+		<description>Recent content in SansSerif on Schriftmuster</description>
+		<generator>Hugo</generator>
+		<language>de</language>
+		
+			<managingEditor>mail@christianmahnke.de (Christian Mahnke)</managingEditor>
+		
+		
+			<webMaster>mail@christianmahnke.de (Christian Mahnke)</webMaster>
+		
+		
+			<copyright>&lt;a href=&#34;https://projektemacher.org/&#34; target=&#34;_blank&#34;&gt;Projektemacher&lt;/a&gt;</copyright>
+		
+		
+			<lastBuildDate>Thu, 10 Dec 2026 01:17:54 +0100</lastBuildDate>
+		
+			<atom:link href="https://schriftmuster.projektemacher.org/tags/sansserif/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Die Blockschrift</title>
+				<link>https://schriftmuster.projektemacher.org/post/alphabete/blockschrift/</link>
+				<pubDate>Mon, 14 Dec 2020 07:59:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/alphabete/blockschrift/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Blatt 7</title>
+				<link>https://schriftmuster.projektemacher.org/post/moderne-lateinschriften/7/</link>
+				<pubDate>Mon, 30 Nov 2020 07:53:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/moderne-lateinschriften/7/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Blatt 6</title>
+				<link>https://schriftmuster.projektemacher.org/post/moderne-lateinschriften/6/</link>
+				<pubDate>Sat, 28 Nov 2020 07:53:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/moderne-lateinschriften/6/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Blatt 4</title>
+				<link>https://schriftmuster.projektemacher.org/post/moderne-lateinschriften/4/</link>
+				<pubDate>Sun, 22 Nov 2020 07:52:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/moderne-lateinschriften/4/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Cursive on Schriftmuster</title>
+		<link>https://schriftmuster.projektemacher.org/tags/cursive/</link>
+		<description>Recent content in Cursive on Schriftmuster</description>
+		<generator>Hugo</generator>
+		<language>de</language>
+		
+			<managingEditor>mail@christianmahnke.de (Christian Mahnke)</managingEditor>
+		
+		
+			<webMaster>mail@christianmahnke.de (Christian Mahnke)</webMaster>
+		
+		
+			<copyright>&lt;a href=&#34;https://projektemacher.org/&#34; target=&#34;_blank&#34;&gt;Projektemacher&lt;/a&gt;</copyright>
+		
+		
+			<lastBuildDate>Thu, 10 Dec 2026 01:17:54 +0100</lastBuildDate>
+		
+			<atom:link href="https://schriftmuster.projektemacher.org/tags/cursive/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Matthies-Kursiv</title>
+				<link>https://schriftmuster.projektemacher.org/post/deutsche-schriften/matthies-kursiv/</link>
+				<pubDate>Mon, 23 Aug 2021 18:47:43 +0100</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/deutsche-schriften/matthies-kursiv/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cursiv</title>
+				<link>https://schriftmuster.projektemacher.org/post/alphabete-und-zierschriften/cursiv/</link>
+				<pubDate>Thu, 28 Jan 2021 08:48:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/alphabete-und-zierschriften/cursiv/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Italienische Schrift</title>
+				<link>https://schriftmuster.projektemacher.org/post/alphabete-und-zierschriften/italienische-schreib-schrift/</link>
+				<pubDate>Fri, 08 Jan 2021 08:45:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/alphabete-und-zierschriften/italienische-schreib-schrift/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Die Kursiv</title>
+				<link>https://schriftmuster.projektemacher.org/post/alphabete/kursiv/</link>
+				<pubDate>Tue, 22 Dec 2020 08:00:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/alphabete/kursiv/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Moderne Schriften</title>
+				<link>https://schriftmuster.projektemacher.org/post/muster-alphabete/moderne-schriften/</link>
+				<pubDate>Tue, 03 Nov 2020 20:58:43 +0200</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://schriftmuster.projektemacher.org/post/muster-alphabete/moderne-schriften/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>
