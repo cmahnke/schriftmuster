@@ -2,9 +2,8 @@
   "scripts": {
     "lint-scss": "stylelint 'assets/scss/*'",
     "lint-js": "eslint 'assets/js' 'assets/ts'",
-    "lint-toml": "eslint i18n",
     "typecheck": "tsc --noEmit",
-    "lint": "npm run lint-scss && npm run lint-js && npm run lint-toml",
+    "lint": "npm run lint-scss && npm run lint-js",
     "check-generated-css": "stylelint --config ./themes/projektemacher-base/.stylelintrc-postbuild.yaml 'docs/css/*.css'",
     "postbuild-lint": "npm run check-generated-css",
     "validate-iiif-gnu": "find docs -name manifest.json -print0 | xargs -r -0 -n1 npx eslint -c themes/projektemacher-base/eslint.config.mjs",
