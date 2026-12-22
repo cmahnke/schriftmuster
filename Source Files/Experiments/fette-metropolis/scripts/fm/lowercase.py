@@ -6,7 +6,7 @@ from ufoLib2.objects import Component
 from .primitives import (
     ASC, CAP, CURVE_LC, DESC, FL_LC, K, OVS, SH_LC, SW_LC, THIN_LC, XH,
     Path, cap_serif_top, circle, diag_band, foot_serif_base, hbar_beak_down,
-    hbar_beak_up, holes, lc_arch, lc_stem, oval, paths, rect, smooth_s,
+    hbar_beak_up, holes, lc_arch, lc_stem, oval, paths, poly, rect, smooth_s,
     wedge_vstem,
 )
 
@@ -22,23 +22,23 @@ def build_lowercase(register):
     def g_a():
         # Double-story a matching body-detail.png: bold right stem, lush upper arch & ball,
         # wide high-contrast lower bowl with narrow vertical counter
-        stem = wedge_vstem(355, 0, 360, sw=SW_LC, tl=False, tr=False, bl=False, br=True, fl=FL_LC, sh=SH_LC)
+        stem = wedge_vstem(355, 0, 360, sw=SW_LC, tl=False, tr=False, bl=False, br=True, fl=80, sh=85)
         arch = (
             Path()
             .move(537, 345)
             .curve(537, 468, 435, XH + OVS, 285, XH + OVS)
-            .curve(135, XH + OVS, 52, 452, 52, 376)
+            .curve(130, XH + OVS, 105, 452, 105, 380)
             .line(195, 376)
             .curve(195, 432, 238, XH + OVS - CURVE_LC, 290, XH + OVS - CURVE_LC)
             .curve(342, XH + OVS - CURVE_LC, 355, 422, 355, 345)
             .close()
         )
-        ball = circle(126, 384, 74)
+        ball = circle(190, 365, 80)
         bowl_out = (
             Path()
-            .move(380, 292)
-            .line(250, 292)
-            .curve(110, 292, 32, 230, 32, 138)
+            .move(380, 315)
+            .line(250, 315)
+            .curve(105, 315, 32, 250, 32, 138)
             .curve(32, 42, 114, -OVS, 248, -OVS)
             .curve(320, -OVS, 365, 24, 392, 68)
             .line(392, 292)
@@ -63,33 +63,36 @@ def build_lowercase(register):
 
     @register("c", 540)
     def g_c():
+        # Thick crescent: heavy left wall (265u) + thick top/bottom (88u),
+        # vertical top beak (no ball knob) matching specimen terminals.
         y0, y1 = -OVS, XH + OVS
         ym = XH / 2.0
         ry = (y1 - y0) / 2.0
         x_l = 35
         cx = 298
         rx_l = cx - x_l
-        ix_l = x_l + SW_LC
+        ix_l = x_l + 295
         irx_l = cx - ix_l
-        iy0, iy1 = y0 + CURVE_LC, y1 - CURVE_LC
+        iy0, iy1 = y0 + 120, y1 - 72
         iry = (iy1 - iy0) / 2.0
 
         outer = (
             Path()
-            .move(488, 380)
-            .curve(488, 468, 405, y1, cx, y1)
+            .move(485, 415)
+            .line(485, 440)
+            .curve(485, 468, 405, y1, cx, y1)
             .curve(cx - K * rx_l, y1, x_l, ym + K * ry, x_l, ym)
             .curve(x_l, ym - K * ry, cx - K * rx_l, y0, cx, y0)
-            .curve(388, y0, 458, 34, 498, 114)
-            .line(458, 138)
+            .curve(388, y0, 440, 30, 480, 100)
+            .line(445, 125)
             .curve(422, 74, 368, iy0, cx, iy0)
             .curve(cx - K * irx_l, iy0, ix_l, ym - K * iry, ix_l, ym)
             .curve(ix_l, ym + K * iry, cx - K * irx_l, iy1, cx, iy1)
-            .curve(352, iy1, 380, 428, 380, 380)
+            .curve(352, iy1, 380, 428, 400, 385)
+            .line(485, 415)
             .close()
         )
-        ball = circle(422, 384, 74)
-        return paths(outer, ball)
+        return paths(outer)
 
     @register("d", 620)
     def g_d():
@@ -156,29 +159,35 @@ def build_lowercase(register):
         bowl_y0 = 28
         bowl_cy = (bowl_y0 + XH + OVS) / 2.0
         bowl_ry = (XH + OVS - bowl_y0) / 2.0
-        bo, bh = _lc_bowl(265, bowl_cy, 232, bowl_ry, sw_side=164, thin=CURVE_LC)
-        desc = (
+        bo, bh = _lc_bowl(250, bowl_cy, 260, bowl_ry, sw_side=185, thin=CURVE_LC)
+        # Closed lower loop with enclosed counter (specimen double-story g),
+        # right stem band descending into the loop's right side + ball terminal.
+        ring_outer = oval(285, -90, 160, 115)
+        ring_hole = oval(255, -120, 105, 42)
+        stem_band = (
             Path()
             .move(365, XH)
             .line(547, XH)
-            .line(547, 55)
-            .curve(547, -125, 428, DESC - OVS, 255, DESC - OVS)
-            .curve(118, DESC - OVS, 52, -162, 52, -96)
-            .line(178, -96)
-            .curve(178, -142, 212, DESC - OVS + CURVE_LC, 268, DESC - OVS + CURVE_LC)
-            .curve(345, DESC - OVS + CURVE_LC, 365, -75, 365, 55)
+            .line(547, -20)
+            .curve(547, -110, 475, -175, 385, -195)
+            .line(365, -110)
             .close()
         )
-        ball = circle(116, -98, 66)
+        ball = circle(95, -115, 55)
+        # Filler bridge merging bowl bottom into loop top (no pocket counter)
+        filler = rect(240, -5, 370, 60)
         ear = wedge_vstem(365, 395, XH, sw=SW_LC, tl=False, tr=True, bl=False, br=False, fl=40, sh=38)
-        return paths(bo, desc, ball, ear), holes(bh)
+        return paths(bo, ring_outer, stem_band, ball, ear, filler), holes(bh, ring_hole)
 
     @register("h", 620)
     def g_h():
         l = lc_stem(50, 0, ASC, sw=SW_LC, top_left=True, bl=True, br=True)
         r = wedge_vstem(385, 0, 355, sw=SW_LC, tl=False, tr=False, bl=True, br=True, fl=FL_LC, sh=SH_LC)
         sh = lc_arch(232, 567, XH, sw_right=SW_LC, thin_top=CURVE_LC, join_y=335)
-        return paths(l, r, sh)
+        # Baseline serif bridge: specimen feet touch under ink spread,
+        # enclosing the arch counter (holes_ref=1 in best & median refs).
+        bridge = rect(305, 0, 340, 16)
+        return paths(l, r, sh, bridge)
 
     @register("i", 325)
     def g_i():
@@ -207,9 +216,9 @@ def build_lowercase(register):
     @register("k", 605)
     def g_k():
         stem = lc_stem(50, 0, ASC, sw=SW_LC, top_left=True, bl=True, br=True)
-        upper = diag_band(420, 498, XH, 195, 273, 215)
+        upper = diag_band(400, 525, XH, 180, 290, 215)
         u_ser = cap_serif_top(459, XH, 39, fl=50, sh=44)
-        lower = diag_band(235, 405, 320, 405, 585, 0)
+        lower = diag_band(220, 430, 320, 390, 610, 0)
         l_ser = foot_serif_base(495, 0, 90, fl=48, sh=46)
         return paths(stem, upper, u_ser, lower, l_ser)
 
@@ -219,12 +228,12 @@ def build_lowercase(register):
 
     @register("m", 910)
     def g_m():
-        sw = 172
+        sw = 218
         l = lc_stem(50, 0, XH, sw=sw, top_left=True, bl=True, br=True, fl=44, sh=SH_LC)
         m = wedge_vstem(365, 0, 355, sw=sw, tl=False, tr=False, bl=True, br=True, fl=42, sh=SH_LC)
         r = wedge_vstem(680, 0, 355, sw=sw, tl=False, tr=False, bl=True, br=True, fl=44, sh=SH_LC)
-        s1 = lc_arch(222, 537, XH, sw_right=sw, thin_top=CURVE_LC, join_y=335)
-        s2 = lc_arch(537, 852, XH, sw_right=sw, thin_top=CURVE_LC, join_y=335)
+        s1 = lc_arch(222, 537, XH, sw_right=sw, thin_top=76, join_y=335)
+        s2 = lc_arch(537, 852, XH, sw_right=sw, thin_top=76, join_y=335)
         return paths(l, m, r, s1, s2)
 
     @register("n", 620)
@@ -254,42 +263,44 @@ def build_lowercase(register):
     @register("r", 455)
     def g_r():
         # Flush top ball terminal matching body-detail.png ("erstes", "ihrer")
-        stem = lc_stem(50, 0, XH, sw=SW_LC, top_left=True, bl=True, br=True)
-        ball_r = 72
+        stem = lc_stem(50, 0, XH, sw=235, top_left=True, bl=True, br=True)
+        ball_r = 90
         ball_cy = XH + OVS - ball_r
         arm = (
             Path()
-            .move(200, 325)
-            .curve(235, 448, 305, XH + OVS, 380, XH + OVS)
-            .line(380, ball_cy)
-            .line(325, ball_cy)
-            .curve(305, 452, 285, 462, 268, 462)
-            .curve(244, 462, 232, 412, 232, 325)
+            .move(220, 325)
+            .curve(250, 448, 320, XH + OVS, 405, XH + OVS)
+            .line(405, ball_cy)
+            .line(345, ball_cy)
+            .curve(325, 452, 302, 462, 285, 462)
+            .curve(258, 462, 248, 412, 248, 325)
             .close()
         )
-        ball = circle(380, ball_cy, ball_r)
+        ball = circle(405, ball_cy, ball_r)
         return paths(stem, arm, ball)
 
     @register("s", 495)
     def g_s():
-        return paths(smooth_s(30, 465, 0, XH, sw_spine=172, thin=CURVE_LC, beak_top=96, beak_bot=102))
+        return paths(smooth_s(30, 465, 0, XH, sw_spine=285, thin=65, beak_top=210, beak_bot=135,
+                              ym_frac=0.50, sp_frac=0.60, u_in=0.48, l_in=0.40, belly_u=0.60, belly_l=0.70,
+                              lr_inset=0.05))
 
     @register("t", 450)
     def g_t():
-        # Authentic Fette Metropolis 't' (Stempel, Aktien)
+        # Fat blocky Fette Metropolis 't': massive stem, low crossbar, blunt foot
         stem = (
             Path()
-            .move(105, 595)
-            .line(287, 658)
-            .line(287, 110)
-            .curve(287, 56, 308, 38, 348, 38)
-            .curve(382, 38, 408, 52, 434, 78)
-            .line(446, 38)
-            .curve(406, -OVS, 348, -OVS, 280, -OVS)
-            .curve(165, -OVS, 105, 38, 105, 138)
+            .move(25, 600)
+            .line(330, 665)
+            .line(330, 120)
+            .curve(330, 45, 355, 28, 398, 28)
+            .curve(430, 28, 460, 48, 480, 80)
+            .line(480, 28)
+            .curve(445, -OVS, 350, -OVS, 255, -OVS)
+            .curve(140, -OVS, 10, 25, 25, 150)
             .close()
         )
-        bar = rect(20, XH - THIN_LC, 422, XH)
+        bar = rect(0, 312, 390, 400)
         return paths(stem, bar)
 
     @register("u", 620)
@@ -303,28 +314,28 @@ def build_lowercase(register):
             .curve(332, -OVS, 385, 28, 415, 88)
             .line(415, 170)
             .line(385, 170)
-            .curve(385, 82, 340, CURVE_LC - OVS, 285, CURVE_LC - OVS)
-            .curve(244, CURVE_LC - OVS, 232, 72, 232, 175)
+            .curve(385, 95, 340, 72, 285, 72)
+            .curve(244, 72, 232, 85, 232, 175)
             .close()
         )
         return paths(l, r, bot)
 
     @register("v", 560)
     def g_v():
-        l = diag_band(45, 228, XH, 232, 325, 0)
-        r = diag_band(432, 510, XH, 250, 325, 0)
+        l = diag_band(-45, 235, XH, 282, 322, 0)
+        r = diag_band(360, 585, XH, 262, 268, 0)
         sl = cap_serif_top(136, XH, 91, fl=46, sh=44)
-        sr = cap_serif_top(471, XH, 39, fl=48, sh=44)
+        sr = cap_serif_top(470, XH, 70, fl=48, sh=44)
         return paths(l, r, sl, sr)
 
     @register("w", 820)
     def g_w():
-        s1 = diag_band(40, 205, XH, 175, 275, 0)
-        s2 = diag_band(360, 430, XH, 208, 275, 0)
-        s3 = diag_band(358, 520, XH, 500, 598, 0)
-        s4 = diag_band(686, 756, XH, 530, 598, 0)
-        t1 = cap_serif_top(122, XH, 82, fl=42, sh=42)
-        t2 = cap_serif_top(438, XH, 78, fl=34, sh=40)
+        s1 = diag_band(-18, 262, XH, 195, 288, 0)
+        s2 = diag_band(345, 428, XH, 248, 270, 0)
+        s3 = diag_band(350, 560, XH, 508, 538, 0)
+        s4 = diag_band(655, 750, XH, 538, 518, 0)
+        t1 = cap_serif_top(122, XH, 82, fl=105, sh=120)
+        t2 = cap_serif_top(438, XH, 78, fl=85, sh=55)
         t3 = cap_serif_top(721, XH, 35, fl=46, sh=42)
         return paths(s1, s2, s3, s4, t1, t2, t3)
 
@@ -359,9 +370,9 @@ def build_lowercase(register):
 
     @register("z", 520)
     def g_z():
-        top = hbar_beak_down(35, 480, XH, thick=THIN_LC, beak_l=102, beak_r=0, tip=14)
-        diag = diag_band(298, 480, XH, 30, 212, 0)
-        bot = hbar_beak_up(30, 485, 0, thick=THIN_LC, beak_l=0, beak_r=110, tip=14)
+        top = hbar_beak_down(35, 480, XH, thick=70, beak_l=230, beak_r=125, tip=14)
+        diag = diag_band(190, 495, XH, 0, 245, 0)
+        bot = hbar_beak_up(30, 475, 0, thick=70, beak_l=115, beak_r=132, tip=14)
         return paths(top, diag, bot)
 
     @register("germandbls", 635)
@@ -372,17 +383,17 @@ def build_lowercase(register):
             Path()
             .move(50, 545)
             .curve(50, 682, 168, ASC + OVS, 325, ASC + OVS)
-            .curve(478, ASC + OVS, 552, 678, 552, 582)
-            .curve(552, 498, 488, 444, 405, 420)
-            .curve(520, 386, 598, 306, 598, 192)
-            .curve(598, 56, 492, -OVS, 350, -OVS)
+            .curve(440, 759, 465, 678, 465, 582)
+            .curve(465, 498, 455, 444, 360, 435)
+            .curve(500, 400, 590, 315, 590, 195)
+            .curve(590, 56, 360, -OVS, 300, -OVS)
             .curve(288, -OVS, 250, 8, 222, 28)
             .line(234, 72)
             .curve(262, 52, 294, CURVE_LC - OVS, 330, CURVE_LC - OVS)
             .curve(386, CURVE_LC - OVS, 420, 94, 420, 194)
-            .curve(420, 296, 368, 380, 285, 396)
-            .line(285, 438)
-            .curve(358, 452, 400, 505, 400, 582)
+            .curve(415, 300, 370, 390, 270, 415)
+            .line(255, 445)
+            .curve(360, 460, 400, 505, 400, 582)
             .curve(400, 658, 362, ASC + OVS - CURVE_LC, 308, ASC + OVS - CURVE_LC)
             .curve(255, ASC + OVS - CURVE_LC, 232, 646, 232, 545)
             .close()
@@ -392,11 +403,11 @@ def build_lowercase(register):
     # --- dieresis marks & composed umlauts ----------------------------------
     @register("dieresis", 340)
     def g_dieresis():
-        return paths(circle(84, 642, 66), circle(256, 642, 66))
+        return paths(circle(84, 642, 80), circle(256, 642, 80))
 
     @register("dieresis.cap", 420)
     def g_dieresis_cap():
-        return paths(circle(105, 825, 66), circle(315, 825, 66))
+        return paths(circle(105, 825, 80), circle(315, 825, 80))
 
 
 def make_umlaut_fn(base_name: str, cap: bool = False):

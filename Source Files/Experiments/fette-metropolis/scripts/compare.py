@@ -134,7 +134,10 @@ def tight_ink_crop(mask, ch=None):
         return mask, (0, 0, mask.shape[1], mask.shape[0])
     areas = [int(stats[i][cv2.CC_STAT_AREA]) for i in range(1, n)]
     max_area = max(areas)
-    min_keep = max(8, int(max_area * (0.03 if ch in DOTTED_CHARS else 0.08)))
+    # Non-dotted glyphs are single connected components in print; smaller
+    # disconnected blobs are neighboring-letter fragments in the crop
+    # (e.g. upper/V body_L17_C18 blob = 20% of V ink, upper/W = 11%).
+    min_keep = max(8, int(max_area * (0.03 if ch in DOTTED_CHARS else 0.25)))
     kept = []
     for i in range(1, n):
         x, y, w, h, a = [int(v) for v in stats[i]]

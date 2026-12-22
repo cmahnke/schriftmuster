@@ -2,3 +2,5 @@ ufoLib2>=0.13
 ufo2ft>=3.0
 fonttools>=4.50
 ttfautohint-py>=0.6
+numpy>=1.26
+opencv-python-headless>=4.8

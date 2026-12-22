@@ -27,6 +27,7 @@ if HERE not in sys.path:
 
 from fm.capitals import build_capitals
 from fm.lowercase import build_lowercase, make_umlaut_fn
+from fm.traced import TRACED, TRACED_LC, register_traced, register_traced_lower
 from fm.primitives import CAP, DESC, UPM, XH
 from fm.symbols import build_symbols
 
@@ -45,6 +46,7 @@ def register(name, width):
 
 
 build_capitals(register)
+register_traced(register)  # traced specimen contours override parametric caps
 build_lowercase(register)
 build_symbols(register)
 
@@ -59,6 +61,25 @@ UMLAUTS = [
 
 for base_name, umlaut_name, is_cap in UMLAUTS:
     GLYPHS[umlaut_name] = (GLYPHS[base_name][0], make_umlaut_fn(base_name, cap=is_cap))
+
+# Traced lowercase override parametric (+ composed umlauts ä/ü traced whole)
+register_traced_lower(register)
+
+# Per-glyph horizontal scale fitted to segmented 1928 specimen aspect ratios
+# (scripts/compare.py best-tier baseline). Applied about x=0 at build time;
+# advances are recomputed by space_glyph() from scaled bounds. Composed
+# umlauts inherit their base glyph's scale via components.
+XSCALE = {
+    "A": 1.231, "B": 1.111, "C": 1.048, "D": 1.25, "E": 0.922, "F": 1.071,
+    "G": 1.17, "H": 1.178, "I": 1.209, "K": 1.162, "L": 1.015, "M": 1.04,
+    "N": 0.92, "P": 1.239, "R": 1.234, "S": 1.121, "T": 1.11, "U": 1.011,
+    "V": 1.06, "W": 1.11, "Z": 1.078,
+    "a": 1.378, "b": 1.201, "c": 0.936, "d": 1.143, "e": 1.503, "f": 1.016,
+    "g": 1.34, "germandbls": 1.03, "h": 1.125, "i": 1.505, "k": 1.114,
+    "l": 1.349, "m": 1.47, "n": 1.527, "o": 1.469, "p": 1.426, "r": 1.30,
+    "s": 1.275, "t": 1.065, "u": 1.431, "v": 1.16, "w": 1.29, "z": 1.20,
+    "dieresis": 1.35, "dieresis.cap": 1.2,
+}
 
 GLYPH_ORDER = [
     ".notdef",
@@ -220,7 +241,11 @@ def _center_umlaut(font, name, base_name, dia_name):
     dia_g.draw(dbp)
     dia_cx = (dbp.bounds[0] + dbp.bounds[2]) / 2.0 if dbp.bounds else dia_g.width / 2.0
     comps = font[name].components
-    comps[0].transformation = (1, 0, 0, 1, 0, 0)
+    # Lowercase umlaut bases inherit a wider x-scale (for x-height aspect);
+    # specimen umlauts are relatively narrower — scale base component back.
+    _ux = {"adieresis": 0.88, "udieresis": 0.845}.get(name, 1.0)
+    comps[0].transformation = (1, 0, 0, 1, 0, 0) if _ux == 1.0 else (
+        _ux, 0, 0, 1, round(cx * (1.0 - _ux)), 0)
     comps[1].transformation = (1, 0, 0, 1, round(cx - dia_cx), 0)
     font[name].width = base_g.width
 
@@ -279,6 +304,9 @@ def main():
         else:
             fills, hls = result, []
         pen = g.getPen()
+        _xf = 1.0 if name in TRACED or name in TRACED_LC else XSCALE.get(name, 1.0)
+        if _xf != 1.0:
+            pen = TransformPen(pen, Transform(_xf, 0, 0, 1, 0, 0))
         for p in list(fills) + list(hls):
             p.draw(pen)
 
@@ -291,6 +319,8 @@ def main():
         space_glyph(font[name])
 
     for base_name, umlaut_name, is_cap in UMLAUTS:
+        if umlaut_name in TRACED_LC:
+            continue  # traced whole glyph (contours, no components to center)
         dia_name = "dieresis.cap" if is_cap else "dieresis"
         _center_umlaut(font, umlaut_name, base_name, dia_name)
 

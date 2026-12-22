@@ -13,12 +13,12 @@ ASC = 745
 DESC = -200
 OVS = 14          # optical overshoot for round tops/bottoms
 
-SW_CAP = 212      # extra-bold capital vertical stem ("Fette")
-SW_LC = 182       # extra-bold lowercase vertical stem
-THIN_CAP = 56     # capital horizontal crossbar / hairline
-THIN_LC = 50      # lowercase horizontal crossbar / hairline
-CURVE_CAP = 62    # top/bottom thickness of round capitals
-CURVE_LC = 54     # top/bottom thickness of round lowercase
+SW_CAP = 245      # extra-bold capital vertical stem ("Fette")
+SW_LC = 210       # extra-bold lowercase vertical stem
+THIN_CAP = 64     # capital horizontal crossbar / hairline
+THIN_LC = 58      # lowercase horizontal crossbar / hairline
+CURVE_CAP = 72    # top/bottom thickness of round capitals
+CURVE_LC = 62     # top/bottom thickness of round lowercase
 
 FL_CAP = 64       # capital wedge serif horizontal flare
 SH_CAP = 58       # capital wedge serif bracket height
@@ -520,12 +520,14 @@ def lc_arch(x_left_in, x_right_out, y_top, sw_right=SW_LC, thin_top=THIN_LC, joi
     return outer
 
 
-def smooth_s(x0, x1, y0, y1, sw_spine=210, thin=60, beak_top=128, beak_bot=135):
+def smooth_s(x0, x1, y0, y1, sw_spine=210, thin=60, beak_top=128, beak_bot=135,
+             ym_frac=0.51, sp_frac=0.52, u_in=0.30, l_in=0.33, belly_u=0.44, belly_l=0.45,
+             ul_frac=0.03, bl_frac=0.02, lr_inset=0.0):
     """Bold high-contrast S-curve with heavy diagonal spine and crisp vertical beaks."""
     w = x1 - x0
     h = y1 - y0
     xm = (x0 + x1) / 2.0
-    ym = y0 + h * 0.51
+    ym = y0 + h * ym_frac
 
     yt = y1 + OVS
     yb = y0 - OVS
@@ -533,18 +535,18 @@ def smooth_s(x0, x1, y0, y1, sw_spine=210, thin=60, beak_top=128, beak_bot=135):
     y_bot_in = yb + thin
 
     tr_x = x1 - w * 0.04
-    bl_x = x0 + w * 0.02
-    ul_x = x0 + w * 0.03
-    lr_x = x1
+    bl_x = x0 + w * bl_frac
+    ul_x = x0 + w * ul_frac
+    lr_x = x1 - w * lr_inset
 
     # Inner horizontal clearance for thick upper-left and lower-right bowls
-    ul_in_x = ul_x + w * 0.30
-    lr_in_x = lr_x - w * 0.33
+    ul_in_x = ul_x + w * u_in
+    lr_in_x = lr_x - w * l_in
 
     # Spine vertical band around center (ym): upper edge sits well ABOVE ym,
     # lower edge sits well BELOW ym so there is NEVER a pinch!
-    sp_up = ym + sw_spine * 0.52
-    sp_dn = ym - sw_spine * 0.52
+    sp_up = ym + sw_spine * sp_frac
+    sp_dn = ym - sw_spine * sp_frac
 
     p = Path()
     # 1. Top-right vertical beak outer edge -> top crest -> upper-left outer belly
@@ -554,7 +556,7 @@ def smooth_s(x0, x1, y0, y1, sw_spine=210, thin=60, beak_top=128, beak_bot=135):
     p.curve(tr_x - 42, yt - 2, xm + w * 0.16, yt, xm - w * 0.02, yt)
     p.curve(x0 + w * 0.16, yt, ul_x, y1 - h * 0.10, ul_x, y1 - h * 0.27)
     # 2. Upper-left outer belly curving INWARD along BOTTOM of spine -> lower-right inner belly
-    p.curve(ul_x, y1 - h * 0.44, xm - w * 0.16, sp_dn + h * 0.04, xm + w * 0.04, sp_dn)
+    p.curve(ul_x, y1 - h * belly_u, xm - w * 0.16, sp_dn + h * 0.04, xm + w * 0.04, sp_dn)
     p.curve(lr_in_x + w * 0.02, sp_dn - h * 0.04, lr_in_x, y0 + h * 0.28, lr_in_x, y0 + h * 0.21)
     # 3. Lower-right inner belly -> bottom inner crest -> bottom-left beak inner flare
     p.curve(lr_in_x, y_bot_in + 12, xm + w * 0.08, y_bot_in, xm - w * 0.04, y_bot_in)
@@ -566,7 +568,7 @@ def smooth_s(x0, x1, y0, y1, sw_spine=210, thin=60, beak_top=128, beak_bot=135):
     p.curve(bl_x + 44, yb + 2, xm - w * 0.18, yb, xm + w * 0.03, yb)
     p.curve(x1 - w * 0.14, yb, lr_x, y0 + h * 0.10, lr_x, y0 + h * 0.27)
     # 5. Lower-right outer belly curving INWARD along TOP of spine -> upper-left inner belly
-    p.curve(lr_x, y0 + h * 0.45, xm + w * 0.16, sp_up - h * 0.04, xm - w * 0.04, sp_up)
+    p.curve(lr_x, y0 + h * belly_l, xm + w * 0.16, sp_up - h * 0.04, xm - w * 0.04, sp_up)
     p.curve(ul_in_x - w * 0.02, sp_up + h * 0.04, ul_in_x, y1 - h * 0.29, ul_in_x, y1 - h * 0.22)
     # 6. Upper-left inner belly -> top inner crest -> top-right beak inner flare
     p.curve(ul_in_x, y_top_in - 10, xm - w * 0.08, y_top_in, xm + w * 0.04, y_top_in)

@@ -60,7 +60,7 @@ def build_capitals(register):
 
     @register("C", 680)
     def g_C():
-        return paths(_c_body(40, 635, -OVS, CAP + OVS, sw_left=218, thin=CURVE_CAP, beak_top=160, beak_bot=95))
+        return paths(_c_body(40, 635, -OVS, CAP + OVS, sw_left=258, thin=86, beak_top=175, beak_bot=110))
 
     @register("D", 750)
     def g_D():
@@ -93,10 +93,10 @@ def build_capitals(register):
         cx = 368
         rx_l = cx - x_l
         rx_r = x_r - cx
-        ix_l = x_l + 216
+        ix_l = x_l + 258
         irx_l = cx - ix_l
-        iy1 = y1 - CURVE_CAP
-        iy0 = y0 + CURVE_CAP
+        iy1 = y1 - 86
+        iy0 = y0 + 86
         iry = (iy1 - iy0) / 2.0
         tip = 16
         beak_top = 160
@@ -170,18 +170,18 @@ def build_capitals(register):
     def g_M():
         # Headline "MIT": sturdy left stem (~94u), heavy down diag, sturdy up diag (~84u),
         # massive right stem (SW_CAP)
-        l_stem = wedge_vstem(60, 0, CAP, sw=94, tl=True, tr=False, bl=True, br=True, fl=58, sh=54)
-        d1 = diag_band(60, 268, CAP, 405, 515, 0)
-        d2 = diag_band(618, 702, CAP, 430, 515, 0)
-        r_stem = wedge_vstem(648, 0, CAP, sw=SW_CAP, tl=False, tr=True, bl=True, br=True)
+        l_stem = wedge_vstem(60, 0, CAP, sw=118, tl=True, tr=False, bl=True, br=True, fl=42, sh=54)
+        d1 = diag_band(40, 325, CAP, 400, 505, 0)
+        d2 = diag_band(600, 735, CAP, 450, 505, 0)
+        r_stem = wedge_vstem(648, 0, CAP, sw=SW_CAP, tl=False, tr=True, bl=True, br=True, fl=45, sh=54)
         return paths(l_stem, d1, d2, r_stem)
 
     @register("N", 760)
     def g_N():
         # Headline "HALTEN": sturdy ~90u stems + massive diagonal
-        l_stem = wedge_vstem(60, 0, CAP, sw=90, tl=True, tr=False, bl=True, br=True, fl=58, sh=54)
-        diag = diag_band(60, 275, CAP, 485, 690, 0)
-        r_stem = wedge_vstem(600, 0, CAP, sw=90, tl=True, tr=True, bl=False, br=False, fl=58, sh=54)
+        l_stem = wedge_vstem(60, 0, CAP, sw=118, tl=True, tr=False, bl=True, br=True, fl=58, sh=54)
+        diag = diag_band(50, 300, CAP, 465, 695, 0)
+        r_stem = wedge_vstem(600, 0, CAP, sw=118, tl=True, tr=True, bl=False, br=False, fl=58, sh=54)
         return paths(l_stem, diag, r_stem)
 
     @register("O", 760)
@@ -230,7 +230,8 @@ def build_capitals(register):
 
     @register("S", 640)
     def g_S():
-        return paths(smooth_s(30, 610, 0, CAP, sw_spine=218, thin=CURVE_CAP, beak_top=135, beak_bot=142))
+        return paths(smooth_s(30, 610, 0, CAP, sw_spine=300, thin=68, beak_top=230, beak_bot=230,
+                              ym_frac=0.50, sp_frac=0.63, u_in=0.48, l_in=0.44, belly_u=0.58, belly_l=0.58))
 
     @register("T", 680)
     def g_T():
@@ -256,21 +257,21 @@ def build_capitals(register):
 
     @register("V", 720)
     def g_V():
-        l = diag_band(60, 274, CAP, 320, 425, 0)
-        r = diag_band(562, 654, CAP, 335, 425, 0)
-        sl = cap_serif_top(167, CAP, 107, fl=54, sh=54)
-        sr = cap_serif_top(608, CAP, 46, fl=58, sh=54)
+        l = diag_band(32, 290, CAP, 325, 405, 0)
+        r = diag_band(520, 715, CAP, 330, 365, 0)
+        sl = cap_serif_top(155, CAP, 122, fl=52, sh=54)
+        sr = cap_serif_top(610, CAP, 50, fl=58, sh=54)
         return paths(l, r, sl, sr)
 
     @register("W", 980)
     def g_W():
-        s1 = diag_band(55, 245, CAP, 232, 345, 0)
-        s2 = diag_band(445, 530, CAP, 260, 345, 0)
-        s3 = diag_band(442, 628, CAP, 615, 728, 0)
-        s4 = diag_band(828, 916, CAP, 642, 728, 0)
-        t1 = cap_serif_top(150, CAP, 95, fl=48, sh=52)
-        t2 = cap_serif_top(532, CAP, 90, fl=38, sh=48)
-        t3 = cap_serif_top(872, CAP, 44, fl=54, sh=52)
+        s1 = diag_band(20, 300, CAP, 275, 325, 0)
+        s2 = diag_band(415, 540, CAP, 275, 332, 0)
+        s3 = diag_band(440, 665, CAP, 632, 685, 0)
+        s4 = diag_band(795, 905, CAP, 648, 665, 0)
+        t1 = cap_serif_top(175, CAP, 135, fl=100, sh=240)
+        t2 = cap_serif_top(532, CAP, 100, fl=95, sh=90)
+        t3 = cap_serif_top(890, CAP, 58, fl=58, sh=170)
         return paths(s1, s2, s3, s4, t1, t2, t3)
 
     @register("X", 730)
@@ -294,7 +295,7 @@ def build_capitals(register):
 
     @register("Z", 660)
     def g_Z():
-        top = hbar_beak_down(40, 620, CAP, thick=THIN_CAP, beak_l=138, beak_r=0)
-        diag = diag_band(405, 620, CAP, 35, 250, 0)
-        bot = hbar_beak_up(35, 625, 0, thick=THIN_CAP, beak_l=0, beak_r=148)
+        top = hbar_beak_down(40, 620, CAP, thick=80, beak_l=150, beak_r=0)
+        diag = diag_band(380, 635, CAP, 10, 275, 0)
+        bot = hbar_beak_up(35, 625, 0, thick=80, beak_l=0, beak_r=165)
         return paths(top, diag, bot)
